@@ -1,0 +1,19 @@
+# Higher moments for the random-quadric Nikodym construction over finite fields
+
+Prajay Basu · prajay@prajaybasu.com
+
+[Read the manuscript](manuscript.pdf)
+
+For every fixed dimension *d* ≥ 3, the paper proves that the minimum size Nikodym(*d*, *q*) of a Nikodym set in F<sub>*q*</sub><sup>*d*</sup> satisfies lim inf<sub>*q*→∞</sub> (*q*<sup>*d*</sup> − Nikodym(*d*, *q*)) / (*q*<sup>*d*−1</sup> log *q*) ≥ (*d* − 1) / log 2 over odd prime powers *q*, proving the upper bound conjectured by Tao. The proof combines a one-variable Weil bound with an average over tuples of directions, and the companion SageMath script checks the exact moment identities used in the paper.
+
+| Directory | Contents |
+| --- | --- |
+| [paper](paper/) | LaTeX manuscript |
+| [scripts](scripts/) | SageMath check of the moment computations |
+
+## Reproduce
+
+```sh
+DOT_SAGE=$(mktemp -d) sage -python scripts/check_moments.py
+tectonic paper/nikodym_uniform.tex
+```

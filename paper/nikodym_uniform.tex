@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=1in,vmargin=0.95in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Higher moments for the random-quadric Nikodym construction over finite fields}
+\author{Prajay Basu}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed dimension $d\ge3$, we prove that the minimum size $\operatorname{Nikodym}(d,q)$ of a Nikodym set in $\F_q^d$ satisfies
+\[
+ \liminf_{q\to\infty}\frac{q^d-\operatorname{Nikodym}(d,q)}{q^{d-1}\log q}
+ \ge\frac{d-1}{\log 2},
+\]
+as $q$ ranges over all odd prime powers. This proves the upper bound on $\operatorname{Nikodym}(d,q)$ conjectured by Tao~\cite[eq.~(1.8), arXiv version]{Tao25}; for prime~$q$ and bounded extension degree, much stronger bounds are due to~\cite{HPVZ26}. The proof combines a one-variable Weil bound with an average over tuples of directions.
+\end{abstract}
+
+\section{Introduction}
+A subset $N\subseteq\F_q^d$ is a \emph{Nikodym set} if every point $x\in\F_q^d$ lies on a line $\ell$ such that $\ell\setminus\{x\}\subseteq N$. Let $\operatorname{Nikodym}(d,q)$ denote the smallest cardinality of a Nikodym set in $\F_q^d$. For fixed $d\ge3$ and odd prime powers $q\to\infty$, Tao~\cite{Tao25} obtained
+\[
+ \operatorname{Nikodym}(d,q)
+ \le q^d-\left(\frac{d-2}{\log 2}+1+o(1)\right)q^{d-1}\log q
+\]
+by deleting random quadrics and restoring a sparse random subset; his proof combines a second-moment estimate due to Sawin with an additional random thinning step. Tao posed the bound with coefficient $(d-1)/\log 2$ as an open conjecture~\cite[eq.~(1.8), arXiv version]{Tao25}, motivated by a heuristic for random quadrics. We prove this bound.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$ be an integer. For every $\eta>0$ there exists $q_0(d,\eta)$ such that every odd prime power $q\ge q_0(d,\eta)$ admits a Nikodym set $N\subseteq\F_q^d$ with
+\[
+ |N|\le q^d-\left(\frac{d-1}{\log 2}-\eta\right)q^{d-1}\log q.
+\]
+\end{theorem}
+\noindent Here odd characteristic is needed for the quadratic discriminant criterion used in the construction.
+
+\paragraph{Idea of the proof.}
+Remark~3.5 of~\cite{Tao25} (arXiv version), due to Sawin, suggests that higher moments beyond the second might recover~\cite[eq.~(1.8), arXiv version]{Tao25} and identifies the failure of $m$-wise independence among quadratic evaluations as the obstruction. For instance, while evaluations at any three distinct directions are independent, dependence first appears at $m=4$: the restriction of a homogeneous quadric to a projective line has only three coefficients, so evaluations at four collinear directions are linearly dependent. In the moment expansion, however, a given pattern of repeated directions contributes an average over all tuples of distinct directions.
+
+Write $M=|\PP^{d-1}(\F_q)|$, $a=(q-1)/(2q)$, and let $b(T)$ be the probability that a random homogeneous quadric takes nonzero nonsquare values at every direction in a tuple $T$ of length~$m$. Adding $c\ell^2$ to~$Q$, for a linear form~$\ell$ normalized to equal~$1$ at each direction of~$T$, shifts all $m$ evaluations by the same uniform scalar~$c$, so the one-variable Weil bound gives $b(T)=a^m+O_m(q^{-1/2})$ for each~$T$. Counting tuples in the surviving set of one or two independent random quadrics gives the stronger averaged estimate $\E_T[(b(T)-a^m)^2]=O_m(M^{-1})$. The pointwise bound controls the Taylor remainder when we raise $b(T)$ to the $k$th power, yielding a relative error of $O_{d,m}(k^2/M)=o(1/q)$ for $k=O_d(\log q)$ and $d\ge3$.
+
+\paragraph{Scope and prior work.}
+When $q$ is a square (that is, for even extension degree), unital blocking sets~\cite{BBJKRSSV15} and Cartesian products already produce complements of polynomial size $\Omega_d(q^{d-1/2})$~\cite{Tao25}. When $q=p^t$ with $t\ge2$, the minimal blocking sets of Sz\H{o}nyi, Cossidente, G\'acs, Mengy\'an, Siciliano, and Weiner~\cite{SCGMSW05}, combined with~\cite[Proposition~1.5(2)--(3)]{HPVZ26}, yield $\operatorname{Nikodym}(d,q)\le q^d-pq^{d-1}$ for all $d\ge3$ (and a complement of order $q^{d-1+1/3}$ whenever $q$ is a cube, whether or not its cube root is prime), beating Theorem~\ref{thm:main} whenever $p/\log q\to\infty$. Moreover, for fixed extension degree~$t$ (including prime fields $t=1$), Hunter, Pohoata, Verstra\"ete, and Zhang~\cite[Theorem~1.10(1)]{HPVZ26} obtained complements of size $\Omega_t(q^{2.1167})$ in dimension three, hence $\Omega_t(q^{d-1+0.1167})$ for all $d\ge3$ by Cartesian products, with implied constants depending on~$t$. Thus Theorem~\ref{thm:main} can improve on these bounds only when $p\ll_d\log q$ and the extension degree is odd with no small divisor---for example, when $q=p^t$ with $p$ a fixed odd prime and $t\to\infty$ through primes. It also confirms the full conjectured range of~\cite[eq.~(1.8), arXiv version]{Tao25}.
+
+All logarithms are natural. We fix $d\ge3$. In the moment estimates $k$ is a positive integer with $k\le C_d\log q$, for a fixed $C_d$ (one may take $C_d=2d$ in the construction). Implied constants are independent of the characteristic and extension degree.
+
+\section{A uniform pointwise bound and tuple-averaged moments}
+Put $M=|\PP^{d-1}(\F_q)|=(q^d-1)/(q-1)\asymp_d q^{d-1}$ and $a=(q-1)/(2q)$, and let $\chi\colon\F_q\to\{-1,0,1\}$ be the quadratic character (with $\chi(0)=0$). Let $Q$ be chosen uniformly at random from the space of homogeneous quadratic polynomials on $\F_q^d$. For an ordered tuple $T=(v_1,\dots,v_m)$ of $m$ distinct directions in $\PP^{d-1}(\F_q)$, let $b(T)$ denote the probability that $Q(v_j)$ is a nonzero nonsquare for every $1\le j\le m$, with $b(\emptyset)=1$. Scaling a representative multiplies its quadratic value by a nonzero square, so the event depends only on the direction.
+
+\begin{lemma}[Uniform single-quadric bound]\label{lem:single}
+For every fixed integer $m\ge1$, uniformly over all odd prime powers $q$ and all ordered tuples $T$ of $m$ distinct directions in $\PP^{d-1}(\F_q)$,
+\[
+ b(T)=a^m+O_m(q^{-1/2}).
+\]
+\end{lemma}
+\begin{proof}
+For $q\le m$ the estimate follows from $0\le b(T),a^m\le1$ by enlarging the constant. For $q>m$, the $m$ annihilating hyperplanes cover at most $mq^{d-1}<q^d$ elements of the dual space $(\F_q^d)^*$. Thus there exists a linear form $\ell\in(\F_q^d)^*$ nonvanishing at every $v_j$; normalize representatives so that $\ell(v_j)=1$. Write $Q=Q_0+c\ell^2$ along a linear complement to $\F_q\ell^2$, so that $c\in\F_q$ is uniform and independent of~$Q_0$.
+
+For any pair $i\ne j$, pick a linear form $L$ with $L(v_i)\ne L(v_j)$. Then $(\ell L)(v_i)-(\ell L)(v_j)=L(v_i)-L(v_j)\ne0$, so the linear functional $Q\mapsto Q(v_i)-Q(v_j)$ is nonzero and vanishes on $\ell^2$; its restriction to the complement is therefore surjective. Hence $\Pr_{Q_0}(Q_0(v_i)=Q_0(v_j))=1/q$, and a union bound shows that the shifts $s_j=Q_0(v_j)$ are pairwise distinct with probability at least $1-\binom m2/q$.
+
+Condition on any $Q_0$ whose shifts $s_1,\dots,s_m$ are pairwise distinct. Writing the nonzero nonsquare indicator as $(1-\chi(x)-\mathbf 1_{x=0})/2$, we average over~$c$:
+\[
+ \frac{1}{q}\sum_{c\in\F_q}\prod_{j=1}^m\frac{1-\chi(c+s_j)-\mathbf 1_{c=-s_j}}{2}.
+\]
+Dropping the zero indicators changes the average by at most $m/q$. On expanding, the constant term is $2^{-m}$. Each nonempty subset $J$ gives a character sum with polynomial $\prod_{j\in J}(c+s_j)$. This polynomial has $|J|$ distinct simple roots and hence is not a square. The one-variable Weil bound~\cite[Ch.~II, Theorem~2C$'$, p.~43]{Sch76} bounds the absolute value of the unnormalized sum by $(|J|-1)\sqrt q$. Averaging back over $Q_0$ costs at most $\binom m2/q$ for collisions. This gives $b(T)=2^{-m}+O_m(q^{-1/2})$, as required since $a^m=2^{-m}+O_m(q^{-1})$.
+\end{proof}
+
+Now let $Q_1,\dots,Q_k$ be independent uniform homogeneous quadrics with $k=O_d(\log q)$, and set $\rho=a^k$. For each direction $\omega\in\PP^{d-1}(\F_q)$, let $Y_\omega$ indicate that $Q_i(\omega)$ is a nonzero nonsquare for all $1\le i\le k$, and put $X=\sum_{\omega}Y_\omega$ and $\mu=\E X=M\rho$.
+
+\begin{lemma}[Tuple-averaged correlations]\label{lem:avg}
+Let $m\ge1$ be a fixed integer and assume $M\ge m$. Let $T$ be chosen uniformly among the $(M)_m=M(M-1)\cdots(M-m+1)$ ordered tuples of $m$ distinct directions in $\PP^{d-1}(\F_q)$. Then for $j\in\{1,2\}$,
+\begin{equation}\label{eq:avg12}
+ \bigl|\E_T[b(T)^j]-a^{jm}\bigr|\le\frac{5}{4M}\binom m2.
+\end{equation}
+Consequently, for every $k=O_d(\log q)$,
+\begin{equation}\label{eq:avgk}
+ \E_T[b(T)^k]=\rho^m\bigl(1+O_{d,m}(k^2/M)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first note pairwise independence: for any two distinct directions $v_1,v_2\in\PP^{d-1}(\F_q)$, choose linear forms $L_1,L_2$ with $L_1(v_1)\ne0=L_1(v_2)$ and $L_2(v_2)\ne0=L_2(v_1)$. Since $L_1^2$ and $L_2^2$ evaluate to $(L_1(v_1)^2,0)$ and $(0,L_2(v_2)^2)$, the map $Q\mapsto(Q(v_1),Q(v_2))$ is surjective onto $\F_q^2$. Thus the events that $Q(\omega)$ is a nonzero nonsquare are pairwise independent across directions.
+
+For $j\in\{1,2\}$, let $H_j$ count the directions surviving $j$ independent quadrics. By pairwise independence,
+\[
+ \E H_j=Ma^j,\qquad \Var(H_j)=Ma^j(1-a^j)\le\frac{M}{4}.
+\]
+Counting injective $m$-tuples inside the surviving set in two orders gives the exact identity
+\[
+ \E_T[b(T)^j]=\E\!\left[\frac{(H_j)_m}{(M)_m}\right]\qquad(j=1,2).
+\]
+For any subset $S\subseteq\PP^{d-1}(\F_q)$ of size $H_j$, the probabilities that $m$ samples drawn with and without replacement all land in $S$ differ by at most the probability of a collision, which is bounded by $\binom m2/M$, so $\bigl|(H_j)_m/(M)_m-(H_j/M)^m\bigr|\le\binom m2/M$. On the other hand, Taylor's theorem for $u\mapsto u^m$ at $u_0=a^j$ on $[0,1]$ yields $\bigl|u^m-u_0^m-mu_0^{m-1}(u-u_0)\bigr|\le\binom m2(u-u_0)^2$. Taking expectations at $u=H_j/M$ gives
+\[
+ \bigl|\E_T[b(T)^j]-a^{jm}\bigr|
+ \le\frac{1}{M}\binom m2+\binom m2\Var(H_j/M)
+ \le\frac{5}{4M}\binom m2,
+\]
+proving~\eqref{eq:avg12}.
+
+Write $b=b(T)$, $b_0=a^m$, and $\delta=(b-b_0)/b_0$. From~\eqref{eq:avg12} we obtain $|\E_T(b-b_0)|\ll_m M^{-1}$ and $\E_T[(b-b_0)^2]=\E_T[b^2]-2b_0\E_T[b]+b_0^2\ll_m M^{-1}$. As $b_0\ge3^{-m}$, we have $|\E_T[\delta]|\ll_m M^{-1}$ and $\E_T[\delta^2]\ll_m M^{-1}$. By Lemma~\ref{lem:single}, $|\delta|\ll_m q^{-1/2}$ uniformly in $T$, so $k|\delta|=O_{d,m}(1)$ for $k=O_d(\log q)$. Applying the elementary bound $|(1+\delta)^k-1-k\delta|\le k^2\delta^2e^{k|\delta|}$ and taking $\E_T$ gives~\eqref{eq:avgk}.
+\end{proof}
+
+\begin{proposition}[Higher central moments]\label{prop:moment}
+For every fixed integer $r\ge1$ and every $k=O_d(\log q)$ with $\mu\ge1$,
+\[
+ \E\bigl[(X-\mu)^{2r}\bigr]\ll_{d,r}\mu^r+\frac{k^2}{M}\mu^{2r}.
+\]
+\end{proposition}
+\begin{proof}
+Expand $(X-\mu)^{2r}=\sum_{(\omega_1,\dots,\omega_{2r})}\prod_{\ell=1}^{2r}(Y_{\omega_\ell}-\rho)$ and group the sum by the finitely many equality patterns having $m\le2r$ distinct labels of multiplicities $e_1,\dots,e_m\ge1$ with $\sum_{i=1}^m e_i=2r$ (patterns with $m>M$ index no tuples). For a fixed pattern with $m\le M$, the sum runs once over all $(M)_m$ ordered distinct $m$-tuples $T=(v_1,\dots,v_m)$.
+
+Because each $Y_{v_i}$ takes values in $\{0,1\}$, we have
+\[
+ (Y_{v_i}-\rho)^{e_i}=A_iY_{v_i}+B_i,\qquad
+ A_i=(1-\rho)^{e_i}-(-\rho)^{e_i},\qquad B_i=(-\rho)^{e_i}.
+\]
+Expanding the product over $i=1,\dots,m$ produces a linear combination over subsets $J\subseteq\{1,\dots,m\}$ with coefficients $\prod_{i\in J}A_i\prod_{i\notin J}B_i$. For each nonempty~$J$, restricting a uniform injective $m$-tuple $T$ to the coordinates in $J$ yields a uniform injective $|J|$-tuple $T_J$ (every $|J|$-tuple has exactly $(M-|J|)_{m-|J|}$ completions), so Lemma~\ref{lem:avg} gives
+\[
+ \E_T\!\left[\E\!\left(\prod_{i\in J}Y_{v_i}\right)\right]
+ =\E_{T_J}[b(T_J)^k]
+ =\rho^{|J|}\bigl(1+O_{d,r}(k^2/M)\bigr),
+\]
+while $J=\emptyset$ is exact.
+
+For $J\ne\emptyset$, the error term after multiplication by its coefficient has absolute value at most a constant times
+\[
+ (k^2/M)\rho^{|J|+\sum_{i\notin J}e_i}\le(k^2/M)\rho^m,
+\]
+since $|A_i|\le2$ and $e_i\ge1$. The main terms sum to $\prod_i(A_i\rho+B_i)$. If some $e_i=1$, its factor is zero. This pattern therefore contributes at most $O_{d,r}((k^2/M)\mu^m)$ in absolute value after summation over the $(M)_m$ tuples. If all $e_i\ge2$, then $m\le r$ and each main-term factor is $O_r(\rho)$. Since $k^2/M=O_d(1)$, the total contribution of this pattern is $O_{d,r}(\mu^m)$. Now $\mu\ge1$ and there are only $O_r(1)$ patterns, giving the stated bound.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+Given $d\ge3$ and the loss $\eta>0$ in the theorem, put $c_d=(d-1)/\log 2$. Choose $0<\varepsilon<1/4$ so that $c_d(1-\varepsilon)^2(1-2\varepsilon)>c_d-\eta$. Take an integer $r>1/(\varepsilon(d-1))$, set
+\[
+ k=\lfloor(1-\varepsilon)c_d\log q\rfloor,
+\]
+and let $q$ be sufficiently large in terms of $d,\varepsilon,r$. Since $a^k=2^{-k}(1-1/q)^k$ and $(1-1/q)^k=1+O_d(\log q/q)$, we have $\mu=Ma^k\asymp_d q^{(d-1)\varepsilon}$.
+
+Choose $k$ polynomials $P_1,\dots,P_k\in\F_q[x_1,\dots,x_d]$ of total degree at most two independently and uniformly at random, and independently form a Bernoulli subset $W\subseteq\F_q^d$ by including each point with probability~$\varepsilon$. Define
+\[
+ N_0=\Bigl(\F_q^d\setminus\bigcup_{i=1}^k\{P_i=0\}\Bigr)\cup W,
+\]
+and let $H=|\F_q^d\setminus N_0|$ be the number of holes. Each point lies outside $N_0$ with probability $(1-\varepsilon)\bigl(1-(1-1/q)^k\bigr)=(1-\varepsilon)(k/q)+O(k^2/q^2)$. Because affine-linear polynomials already interpolate any two prescribed values at two distinct points of $\F_q^d$, the hole indicators at distinct points are pairwise independent; hence $\E H=(1-\varepsilon)kq^{d-1}+O(k^2q^{d-2})$ and $\Var(H)\le\E H$. By Chebyshev's inequality, with probability $1-o(1)$,
+\begin{equation}\label{eq:holes}
+ H\ge(1-2\varepsilon)kq^{d-1}.
+\end{equation}
+
+For $x\in\F_q^d$ and $\omega\in\PP^{d-1}(\F_q)$, let $\ell^*_{x,\omega}=\{x+t\omega:t\in\F_q^\times\}$ denote the punctured line through~$x$ in direction~$\omega$. Call $x$ \emph{bad} if no punctured line $\ell^*_{x,\omega}$ lies entirely inside~$N_0$. We show that $\Pr(x\text{ is bad})=o(1/q)$. By translation invariance we may take $x=0$, and decompose $P_i(v)=c_i+L_i(v)+R_i(v)$ with $c_i\in\F_q$, $L_i$ homogeneous linear, and $R_i$ homogeneous quadratic.
+
+First, the event that two or more constant terms $c_i$ vanish has probability at most $\binom k2/q^2=O_d((\log q)^2/q^2)=o(1/q)$.
+
+Whenever $c_i\ne0$, scaling by $c_i^{-1}$ yields $1+\widetilde L_i+\widetilde R_i$ with $\widetilde L_i,\widetilde R_i$ independent and uniform even after fixing $c_i$. Conditioning on $\widetilde L_i$, the discriminant $Q_i=\widetilde L_i^2-4\widetilde R_i$ is uniform on homogeneous quadrics, and whenever $Q_i(\omega)$ is a nonzero nonsquare the polynomial $P_i$ has no zeros on $\ell^*_{0,\omega}$. Conditioning either on no $c_i$ vanishing or on a single specified $c_i$ vanishing (say $c_k=0$), we apply Proposition~\ref{prop:moment} with $(k,\mu)$ replaced by $(k',\mu')$, where $k'\in\{k,k-1\}$ and $\mu'=Ma^{k'}\ge\mu\ge1$, letting $X$ count the surviving directions. Markov's inequality under either conditional law gives
+\[
+ \Pr(X<\mu/2)
+ \le\Pr(|X-\mu'|>\mu'/2)
+ \le\frac{2^{2r}\E[(X-\mu')^{2r}]}{(\mu')^{2r}}
+ \ll_{d,r}\mu^{-r}+\frac{k^2}{M}.
+\]
+Because $\mu^r\gg_{d,r}q^{(d-1)\varepsilon r}$ with $(d-1)\varepsilon r>1$, and $M\asymp_d q^{d-1}$ with $d\ge3$, this probability is $o(1/q)$ (and in particular $o(1/k)$). If every $c_i$ is nonzero, $X\ge\mu/2\ge1$ already supplies a punctured line contained in $N_0$.
+
+Now suppose $c_k=0$ and all the other constants are nonzero. Fix $P_1,\dots,P_{k-1}$ with at least $\mu/2$ surviving directions. For each such direction~$\omega$, the restriction $P_k(t\omega)=tL_k(\omega)+t^2R_k(\omega)$ vanishes identically on $\ell^*_{0,\omega}$ with probability~$q^{-2}$ (as $q\ge3$), since $L_k(\omega)$ and $R_k(\omega)$ are independent and uniform. By Markov's inequality, the probability that $P_k$ vanishes on more than half of these lines is at most~$2/q^2$. Otherwise, at least $\mu/4$ surviving punctured lines $\ell^*_{0,\omega}$ each meet $\{P_k=0\}$ in at most one point. Fix all the polynomials. The punctured lines through~$0$ are disjoint, so the events that $W$ covers the remaining zeros on these lines are mutually independent. Each has probability one for an empty intersection and~$\varepsilon$ for a single point. The conditional failure probability is at most $(1-\varepsilon)^{\mu/4}\le\exp(-\varepsilon\mu/4)=o(1/k)$. Including the two exceptional events, the conditional probability of a bad centre is at most
+\[
+ O_{d,r}(\mu^{-r}+k^2/M)+2/q^2+\exp(-\varepsilon\mu/4)=o(1/k).
+\]
+The conditioning event has probability $(1-1/q)^{k-1}/q\le1/q$. Summing over the $k$ possible vanishing indices gives $o(1/q)$.
+
+Combining all cases, $\Pr(0\text{ is bad})=o(1/q)$, so the number $B$ of bad points satisfies $\E B=o(q^{d-1})$. By Markov's inequality and~\eqref{eq:holes}, for large~$q$ there exists a realization of $N_0$ satisfying~\eqref{eq:holes} with $B\le\varepsilon q^{d-1}$.
+
+For each bad centre $x$, the $M$ punctured lines through $x$ partition $\F_q^d\setminus\{x\}$. Choose one meeting at most $H/M$ holes, and adjoin all the chosen lines with their centres omitted. The resulting set $N$ is Nikodym and at most $BH/M$ holes have been filled. Since $B\le\varepsilon q^{d-1}\le\varepsilon M$, \eqref{eq:holes} gives
+\[
+ q^d-|N|\ge H(1-B/M)\ge (1-\varepsilon)(1-2\varepsilon)kq^{d-1}.
+\]
+After division by $q^{d-1}\log q$, the right-hand side tends to $(1-\varepsilon)^2(1-2\varepsilon)c_d>c_d-\eta$. This proves Theorem~\ref{thm:main}.
+
+\paragraph{AI Assistance.}
+This work was developed with substantial assistance from large language models,
+including Claude Opus 5.5, Fable 5.2, Gemini 4 Neon, and GPT-6.2 Astra.
+These tools were used to explore and refine arguments, perform computational
+verifications, and assist in drafting the manuscript. All mathematical claims,
+proofs, and computations were independently verified by the author. The author
+takes full responsibility for the correctness and content of the paper.
+
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{BBJKRSSV15}
+A.~Blokhuis, A.~E.~Brouwer, D.~Jungnickel, V.~Kr\v{c}adinac, S.~Rottey, L.~Storme, T.~Sz\H{o}nyi, and P.~Vandendriessche,
+\emph{Blocking sets of the classical unital},
+Finite Fields Appl.\ \textbf{35} (2015), 1--15.
+
+\bibitem{HPVZ26}
+Z.~Hunter, C.~Pohoata, J.~Verstra\"ete, and S.~Zhang,
+\emph{Large point-line matchings and small Nikodym sets},
+preprint, \href{https://arxiv.org/abs/2601.19879}{arXiv:2601.19879} (2026).
+
+\bibitem{Sch76}
+W.~M.~Schmidt,
+\emph{Equations over Finite Fields: An Elementary Approach},
+Lecture Notes in Mathematics~\textbf{536}, Springer, 1976.
+
+\bibitem{SCGMSW05}
+T.~Sz\H{o}nyi, A.~Cossidente, A.~G\'acs, Cs.~Mengy\'an, A.~Siciliano, and Zs.~Weiner,
+\emph{On large minimal blocking sets in $\mathrm{PG}(2,q)$},
+J.\ Combin.\ Des.\ \textbf{13} (2005), 25--41.
+
+\bibitem{Tao25}
+T.~Tao,
+\emph{New Nikodym set constructions over finite fields},
+Pacific J.\ Math.\ \textbf{345} (2026), 169--186, \href{https://arxiv.org/abs/2511.07721}{arXiv:2511.07721v2}.
+\end{thebibliography}
+}
+
+\noindent Email: \href{mailto:prajay@prajaybasu.com}{\texttt{prajay@prajaybasu.com}}
+
+\end{document}
