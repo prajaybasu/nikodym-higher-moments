@@ -66,7 +66,13 @@ status:
     Type 0 specialization stated directly in Mathlib vocabulary.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Nikodym.main"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
 
 automation:
   methods:
@@ -95,7 +101,7 @@ review:
   status: "self-assessed"
   reviewers:
     - "Prajay Basu"
-  notes: "Verified via full Lake build (0 warnings), AuditAxioms sweep of all 315 project declarations, lake comparator with NanoDa and con-ron independent kernels, and independent AI adversarial audits."
+  notes: "Verified via full Lake build (0 warnings), AuditAxioms sweep of all 315 project declarations, lake comparator with NanoDa and con-ron independent kernels, SageMath moment check, and independent AI adversarial audits (including full Lean audit and manuscript/statement review)."
 
 alignment:
   namespace: "Nikodym"
