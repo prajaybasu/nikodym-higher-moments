@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Higher moments for the random-quadric Nikodym construction over finite fields"
+  description: >-
+    Unconditional Lean 4 formalization of a uniform upper bound on the minimum
+    size of a Nikodym set in F_q^d for every fixed dimension d >= 3 and all
+    sufficiently large odd prime powers q: there exists a Nikodym set N of size
+    at most q^d - ((d - 1) / log 2 - eta) q^(d - 1) log q, confirming Tao's
+    conjectured random-quadric bound with a single threshold uniform across
+    characteristic and extension degree. The formalization also proves the
+    required split quadratic character-sum bound 128 |S| sqrt(q) via Stepanov's
+    polynomial method with no external mathematical hypotheses.
+  authors:
+    - "Prajay Basu"
+  license: "MIT"
+  responsible_maintainers:
+    - "Prajay Basu"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05B25", "11T24"]
+
+sources:
+  - title: "Higher moments for the random-quadric Nikodym construction over finite fields"
+    authors:
+      - "Prajay Basu"
+    id: "https://doi.org/10.5281/zenodo.24636139"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Original proof and accompanying manuscript (manuscript.pdf / paper/nikodym_uniform.tex) in this repository; Zenodo preprint DOI 10.5281/zenodo.24636139."
+  - title: "New Nikodym set constructions over finite fields"
+    authors:
+      - "Terence Tao"
+    id: "arXiv:2511.07721v2"
+    type: "article"
+    location: "Pacific J. Math. 345 (2026), 169-186"
+    relationship: "background"
+    note: "Poses the (d - 1) / log 2 random-quadric bound as an open conjecture (eq. (1.8), arXiv version)."
+  - title: "Equations over Finite Fields: An Elementary Approach"
+    authors:
+      - "Wolfgang M. Schmidt"
+    type: "book"
+    location: "Lecture Notes in Mathematics 536, Springer, 1976"
+    relationship: "background"
+    note: "Source for Stepanov's polynomial method used to prove the split quadratic character-sum bound."
+  - title: "Large point-line matchings and small Nikodym sets"
+    authors:
+      - "Zach Hunter"
+      - "Cosmin Pohoata"
+      - "Jacques Verstraete"
+      - "Shengtong Zhang"
+    id: "arXiv:2601.19879"
+    type: "article"
+    relationship: "background"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves the full main theorem (Theorem 1 of the accompanying manuscript)
+    for every dimension d >= 3, every eta > 0, and every sufficiently large
+    finite field F of odd cardinality, with zero external mathematical
+    hypotheses. The theorem NikodymUniform.nikodym_uniform is universe
+    polymorphic in F; Nikodym.main in Challenge.lean / Solution.lean is its
+    Type 0 specialization stated directly in Mathlib vocabulary.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Nikodym.main"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Fable 5.2", "Gemini 4 Neon", "GPT-6.2 Astra", "Codex"]
+      framework: "AI-assisted CLI and coding agents"
+      tool_setup: "Lean 4 v4.37.0-rc1, Mathlib v4.37.0-rc1, Lake, SageMath"
+      cost:
+        wall_time: "several days"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Human-directed problem selection, proof architecture, multi-model formalization, and independent adversarial auditing."
+  spend_usd: "subscription-based"
+  notes: "Human author directed the mathematical argument and verification standards; LLMs assisted with proof engineering, Lean 4 formalization, SageMath checks, and cold adversarial audits."
+
+fidelity:
+  divergences: >-
+    For the split quadratic character sum in Lemma 2, the paper cites Schmidt's
+    sharp (|J| - 1) sqrt(q) constant, while the Lean proof establishes 128 |J| sqrt(q)
+    directly by Stepanov's polynomial method. In the restoration step, the paper
+    uses probability epsilon while Lean realizes independent restoration with a
+    uniform finite palette of size l satisfying 1/l <= epsilon/2. Both yield the
+    exact same main theorem with leading coefficient (d - 1) / log 2.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Prajay Basu"
+  notes: "Verified via full Lake build (0 warnings), AuditAxioms sweep of all 315 project declarations, lake comparator with nanoda and con-ron independent kernels, SageMath moment check, and independent AI adversarial audits (including full Lean audit and manuscript/statement review)."
+
+alignment:
+  namespace: "Nikodym"
+  statements:
+    - source: "Theorem 1"
+      lean: "Nikodym.main"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Theorem 1 over Type 0 odd finite fields; universe-polymorphic version proved as NikodymUniform.nikodym_uniform in NikodymTheorem."
+
+acknowledgements: "Built on Lean 4 and Mathlib; developed with substantial LLM assistance."
