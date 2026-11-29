@@ -9,11 +9,13 @@ For every fixed dimension *d* ≥ 3, the paper proves that the minimum size Niko
 | Directory | Contents |
 | --- | --- |
 | [paper](paper/) | LaTeX manuscript |
+| [lean](lean/) | Lean 4 proof and transitive axiom audit |
 | [scripts](scripts/) | SageMath check of the moment computations |
 
 ## Reproduce
 
 ```sh
+(cd lean && lake build)
 DOT_SAGE=$(mktemp -d) sage -python scripts/check_moments.py
 tectonic paper/nikodym_uniform.tex
 ```

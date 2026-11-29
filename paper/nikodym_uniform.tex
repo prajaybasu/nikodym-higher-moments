@@ -180,11 +180,25 @@ For each bad centre $x$, the $M$ punctured lines through $x$ partition $\F_q^d\s
 \]
 After division by $q^{d-1}\log q$, the right-hand side tends to $(1-\varepsilon)^2(1-2\varepsilon)c_d>c_d-\eta$. This proves Theorem~\ref{thm:main}.
 
+\paragraph{Formal verification.}
+The Lean~4 theorem \texttt{nikodym\_uniform} in
+\texttt{lean/NikodymTheorem.lean} constructs a single set satisfying both
+the punctured-line condition and the cardinality bound, with a threshold
+uniform in the extension degree. Its sole external mathematical input is
+\texttt{WeilBound~$F$}, the split squarefree case of
+Schmidt's one-variable bound~\cite[Ch.~II, Thm.~2C$'$, p.~43]{Sch76}.
+The project builds without warnings or proof placeholders (\texttt{sorry}).
+The axiom audit checks every project declaration against
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The independent script \texttt{scripts/check\_moments.py} illustrates the
+moment identities over $\F_3$, $\F_{11}$ and $\F_{27}$ and supplies no premise
+to the proof.
+
 \paragraph{AI Assistance.}
 This work was developed with substantial assistance from large language models,
 including Claude Opus 5.5, Fable 5.2, Gemini 4 Neon, and GPT-6.2 Astra.
 These tools were used to explore, refine, and independently audit arguments,
-perform computational verifications in SageMath, and assist in drafting the
+check computations in SageMath, formalize the proof in Lean~4, and assist in drafting the
 manuscript.
 
 {\raggedright
