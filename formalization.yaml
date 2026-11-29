@@ -26,9 +26,10 @@ sources:
   - title: "Higher moments for the random-quadric Nikodym construction over finite fields"
     authors:
       - "Prajay Basu"
+    id: "https://doi.org/10.5281/zenodo.24636139"
     type: "original-proof"
-    relationship: "other"
-    note: "Original proof and accompanying manuscript (manuscript.pdf / paper/nikodym_uniform.tex) in this repository."
+    relationship: "formalizes"
+    note: "Original proof and accompanying manuscript (manuscript.pdf / paper/nikodym_uniform.tex) in this repository; Zenodo preprint DOI 10.5281/zenodo.24636139."
   - title: "New Nikodym set constructions over finite fields"
     authors:
       - "Terence Tao"
@@ -101,7 +102,7 @@ review:
   status: "self-assessed"
   reviewers:
     - "Prajay Basu"
-  notes: "Verified via full Lake build (0 warnings), AuditAxioms sweep of all 315 project declarations, lake comparator with NanoDa and con-ron independent kernels, SageMath moment check, and independent AI adversarial audits (including full Lean audit and manuscript/statement review)."
+  notes: "Verified via full Lake build (0 warnings), AuditAxioms sweep of all 315 project declarations, lake comparator with nanoda and con-ron independent kernels, SageMath moment check, and independent AI adversarial audits (including full Lean audit and manuscript/statement review)."
 
 alignment:
   namespace: "Nikodym"
