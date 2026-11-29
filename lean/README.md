@@ -1,6 +1,6 @@
 # Lean coverage of the random-quadric construction
 
-Run `lake exe cache get && lake build` in this directory. The default targets compile the proofs and run the transitive axiom audit. Run `lake env lean AuditAxioms.lean` to print the individual results again. The toolchain and Mathlib revision are pinned in this directory. The only allowed axioms are `propext`, `Classical.choice`, and `Quot.sound`. See [the axiom audit](AuditAxioms.lean) and [statements and proofs](NikodymUniform.lean).
+Run `lake exe cache get && lake build` from the repository root. The default targets compile the proofs, build `Solution.lean`, and run the transitive axiom audit. Run `./scripts/verify-comparator.sh` from the repository root to verify `Solution.lean` against `Challenge.lean` using `lake comparator` (including the bundled NanoDa and con-ron kernels). The toolchain and Mathlib revision are pinned at the repository root. The only allowed axioms are `propext`, `Classical.choice`, and `Quot.sound`. See [the axiom audit](AuditAxioms.lean) and [statements and proofs](NikodymUniform.lean).
 
 | Manuscript step | What is checked |
 |---|---|

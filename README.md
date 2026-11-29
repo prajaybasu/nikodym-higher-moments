@@ -17,7 +17,8 @@ The [Mathlib-only theorem statement](lean/NikodymStatement.lean) and its [Lean p
 ## Reproduce
 
 ```sh
-(cd lean && lake exe cache get && lake build)
+lake exe cache get && lake build
+./scripts/verify-comparator.sh
 PYTHONDONTWRITEBYTECODE=1 DOT_SAGE=$(mktemp -d) sage -python scripts/check_moments.py
 tectonic paper/nikodym_uniform.tex
 ```

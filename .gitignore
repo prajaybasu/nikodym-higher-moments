@@ -21,4 +21,5 @@ __pycache__/
 .DS_Store
 
 # Lean build and dependency cache
+/.lake/
 /lean/.lake/

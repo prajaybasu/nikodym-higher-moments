@@ -1,7 +1,7 @@
 name = "nikodym_uniform"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["NikodymUniform", "AuditAxioms"]
+defaultTargets = ["NikodymUniform", "AuditAxioms", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -16,49 +16,71 @@ scope = "leanprover-community"
 rev = "v4.37.0-rc1"
 
 [[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
 name = "NikodymUniform"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "AuditAxioms"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymScale"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymOrigin"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymConditioning"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymBudget"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymLargeField"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymFinite"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymTheorem"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymStepanovRank"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymStepanovZeros"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymStepanovCount"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymStepanovCharacter"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymSplitEstimate"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymStatement"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "NikodymEndpoint"
+srcDir = "lean"
