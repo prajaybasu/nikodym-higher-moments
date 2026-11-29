@@ -1,6 +1,7 @@
 module
 public import Mathlib
 
+/-! Degree-budget point count for Stepanov's auxiliary polynomial. -/
 @[expose] public noncomputable section
 namespace NikodymUniform
 open Finset Polynomial

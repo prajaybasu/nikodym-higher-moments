@@ -5,6 +5,7 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Higher moments for the random-quadric Nikodym construction over finite fields},pdfauthor={Prajay Basu}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -24,7 +25,7 @@ For every fixed dimension $d\ge3$, we prove that the minimum size $\operatorname
  \liminf_{q\to\infty}\frac{q^d-\operatorname{Nikodym}(d,q)}{q^{d-1}\log q}
  \ge\frac{d-1}{\log 2},
 \]
-as $q$ ranges over all odd prime powers. This proves the upper bound on $\operatorname{Nikodym}(d,q)$ conjectured by Tao~\cite[eq.~(1.8), arXiv version]{Tao25}; for prime~$q$ and bounded extension degree, much stronger bounds are due to~\cite{HPVZ26}. The proof combines a one-variable Weil bound with an average over tuples of directions.
+as $q$ ranges over all odd prime powers. This proves the upper bound on $\operatorname{Nikodym}(d,q)$ conjectured by Tao~\cite[eq.~(1.8), arXiv version]{Tao25}; for prime~$q$, and more generally bounded extension degree, much stronger bounds are due to~\cite{HPVZ26}. The proof combines a one-variable Weil bound with an average over tuples of directions.
 \end{abstract}
 
 \section{Introduction}
@@ -187,7 +188,7 @@ without external mathematical hypotheses. Its statement in
 punctured-line property and the cardinality bound for the same set, with
 one threshold for all odd finite fields of sufficiently large cardinality.
 For the character sum in Lemma~\ref{lem:single}, the formal proof uses
-Stepanov's polynomial method to prove the sufficient bound $128|J|\sqrt q$.
+Stepanov's polynomial method~\cite{Sch76} to prove the sufficient bound $128|J|\sqrt q$.
 The axiom audit checks every project declaration against
 \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 The accompanying SageMath script illustrates the moment identities over

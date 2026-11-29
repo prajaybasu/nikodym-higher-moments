@@ -5,6 +5,7 @@ public import NikodymStepanovCount
 public import NikodymStepanovRank
 public import NikodymStepanovZeros
 
+/-! Unconditional Stepanov character-sum estimate for shifted quadratic products. -/
 @[expose] public noncomputable section
 namespace NikodymUniform
 open Finset Polynomial

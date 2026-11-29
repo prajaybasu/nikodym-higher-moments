@@ -1,7 +1,7 @@
 module
 public import Mathlib
 
-/-! Nonvanishing of the auxiliary polynomial at a simple root of the defining polynomial. -/
+/-! Nonzero auxiliary polynomial via trailing order at a simple root. -/
 @[expose] public noncomputable section
 namespace NikodymUniform
 open Polynomial

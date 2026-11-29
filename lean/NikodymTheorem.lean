@@ -42,7 +42,7 @@ theorem nikodym_uniform (d : ℕ) (hd : 3 ≤ d) (η : ℝ) (hη : 0 < η) :
   obtain ⟨q₂,hq₂⟩ := eventually_atTop.mp (eventually_budget (H:=H) Dp ep es1 bp gp (by linarith) r)
   refine ⟨max q₁ q₂,?_⟩
   intro F _ _ _ odd qmin
-  have weil := splitCharacterEstimate F
+  have chi := splitCharacterEstimate F
   let q : ℝ := Fintype.card F
   let V := Fin (m+1) → F
   let : Finite (Module.Dual F V) := Finite.of_injective (fun a : Module.Dual F V => (a : V → F))
@@ -91,7 +91,7 @@ theorem nikodym_uniform (d : ℕ) (hd : 3 ≤ d) (η : ℝ) (hη : 0 < η) :
       momentRatio F V j r (mean j) ≤ H*(2^r+(K:ℝ)^2)/q^2 := by
     apply normalize_direction_moment r j K qp mp (by linarith [floorpos j hj]) cp.le
       qsq (mean_power_lower r q1 br (lo j hj)) hj
-    exact mom F V weil odd j jp ((by exact_mod_cast hj : (j:ℝ)≤K).trans lk) (floorpos j hj)
+    exact mom F V chi odd j jp ((by exact_mod_cast hj : (j:ℝ)≤K).trans lk) (floorpos j hj)
   have reduced (j : ℕ) (hj : j≤K) (jp : 1≤j) : q*momentRatio F V j r (mean j)<ε/16 := by
     have h := mul_le_mul_of_nonneg_left (standardized j hj jp) qp.le
     have eqn : q*(H*(2^r+(K:ℝ)^2)/q^2)=H*(2^r+(K:ℝ)^2)/q := by field_simp
