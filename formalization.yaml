@@ -28,7 +28,7 @@ sources:
       - "Prajay Basu"
     id: "https://doi.org/10.5281/zenodo.24636139"
     type: "original-proof"
-    relationship: "formalizes"
+    relationship: "other"
     note: "Original proof and accompanying manuscript (manuscript.pdf / paper/nikodym_uniform.tex) in this repository; Zenodo preprint DOI 10.5281/zenodo.24636139."
   - title: "New Nikodym set constructions over finite fields"
     authors:
