@@ -7,6 +7,13 @@ import all NikodymConditioning
 import all NikodymBudget
 import all NikodymLargeField
 import all NikodymFinite
+import all NikodymStepanovRank
+import all NikodymStepanovZeros
+import all NikodymStepanovCount
+import all NikodymStepanovCharacter
+import all NikodymSplitEstimate
+import all NikodymStatement
+import all NikodymEndpoint
 import all NikodymTheorem
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
@@ -104,6 +111,8 @@ import Lean.Elab.Command
 universe u
 #check NikodymUniform.nikodym_uniform.{u}
 #print axioms NikodymUniform.nikodym_uniform
+#print axioms NikodymEndpoint.main
+#print axioms NikodymUniform.splitCharacterEstimate
 
 /-! Check transitive axiom dependencies for public and private project declarations. -/
 
@@ -114,10 +123,7 @@ run_cmd do
   for (name, _) in env.constants.toList do
     let some idx := env.getModuleIdxFor? name | continue
     let modName := env.header.moduleNames[idx]!
-    unless (`NikodymUniform).isPrefixOf modName || (`NikodymScale).isPrefixOf modName ||
-        (`NikodymOrigin).isPrefixOf modName || (`NikodymConditioning).isPrefixOf modName ||
-        (`NikodymBudget).isPrefixOf modName || (`NikodymLargeField).isPrefixOf modName ||
-        (`NikodymFinite).isPrefixOf modName || (`NikodymTheorem).isPrefixOf modName do continue
+    unless modName.toString.startsWith "Nikodym" do continue
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} in {modName} depends on unexpected axiom {ax}"

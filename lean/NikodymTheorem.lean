@@ -1,5 +1,6 @@
 module
 public import NikodymFinite
+public import NikodymSplitEstimate
 
 @[expose] public noncomputable section
 namespace NikodymUniform
@@ -10,7 +11,7 @@ open scoped BigOperators Topology
 the dimension and the coefficient loss, before the field is chosen. -/
 theorem nikodym_uniform (d : ℕ) (hd : 3 ≤ d) (η : ℝ) (hη : 0 < η) :
     ∃ q₀ : ℕ, ∀ (F : Type*) [Field F] [Fintype F] [DecidableEq F],
-      WeilBound F → Odd (Fintype.card F) → q₀ ≤ Fintype.card F →
+      Odd (Fintype.card F) → q₀ ≤ Fintype.card F →
       ∃ N : Finset (Fin d → F), IsNikodym d (N : Set (Fin d → F)) ∧
         (N.card:ℝ) ≤ (Fintype.card F:ℝ)^d -
           (((d-1:ℕ):ℝ)/Real.log 2-η)*(Fintype.card F:ℝ)^(d-1)*Real.log (Fintype.card F) := by
@@ -40,7 +41,8 @@ theorem nikodym_uniform (d : ℕ) (hd : 3 ≤ d) (η : ℝ) (hη : 0 < η) :
   let H := C*2^(2*r)
   obtain ⟨q₂,hq₂⟩ := eventually_atTop.mp (eventually_budget (H:=H) Dp ep es1 bp gp (by linarith) r)
   refine ⟨max q₁ q₂,?_⟩
-  intro F _ _ _ weil odd qmin
+  intro F _ _ _ odd qmin
+  have weil := splitCharacterEstimate F
   let q : ℝ := Fintype.card F
   let V := Fin (m+1) → F
   let : Finite (Module.Dual F V) := Finite.of_injective (fun a : Module.Dual F V => (a : V → F))

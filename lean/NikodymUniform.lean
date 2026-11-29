@@ -6,12 +6,11 @@ namespace NikodymUniform
 open Finset
 open scoped BigOperators
 
-/-- The split squarefree instance of Schmidt's one-variable estimate.
-The characteristic restriction belongs to the interface. -/
-structure WeilBound (F : Type*) [Field F] [Fintype F] [DecidableEq F] : Prop where
+/-- The split character-sum estimate used by the moment calculation. -/
+structure SplitCharacterEstimate (F : Type*) [Field F] [Fintype F] [DecidableEq F] : Prop where
   shifts : Odd (Fintype.card F) → ∀ (S : Finset F), S.Nonempty →
     |(∑ c : F, ∏ a ∈ S, (quadraticChar F (c + a) : ℝ))| ≤
-      (S.card - 1 : ℝ) * Real.sqrt (Fintype.card F)
+      (128 * S.card : ℝ) * Real.sqrt (Fintype.card F)
 
 def IsNikodym {F : Type*} [Field F] (d : ℕ) (N : Set (Fin d → F)) : Prop :=
   ∀ x, ∃ v : Fin d → F, v ≠ 0 ∧ ∀ t : F, t ≠ 0 → x + t • v ∈ N
@@ -196,11 +195,11 @@ theorem power_taylor {x y : ℝ} (hx : |x| ≤ 1) (hy : |y| ≤ 1) (m : ℕ) :
           linear_combination ((n:ℝ)+1) * sq_abs (x-y)
 
 /-- Unnormalized common-shift count, with the zero arguments still carrying
-their character weight. Only the one-variable Weil estimate is used here. -/
+their character weight. Only the split character-sum estimate is used here. -/
 theorem shift_character_product {F : Type*} [Field F] [Fintype F] [DecidableEq F]
-    (W : WeilBound F) (odd : Odd (Fintype.card F)) (S : Finset F) :
+    (W : SplitCharacterEstimate F) (odd : Odd (Fintype.card F)) (S : Finset F) :
     |(∑ c : F, ∏ a ∈ S, (1-(quadraticChar F (c+a) : ℝ))) - Fintype.card F| ≤
-      2^S.card * S.card * Real.sqrt (Fintype.card F) := by
+      2^S.card * (128 * S.card) * Real.sqrt (Fintype.card F) := by
   classical
   let U := S.powerset.erase ∅
   let χ (c a : F) : ℝ := quadraticChar F (c+a)
@@ -210,7 +209,8 @@ theorem shift_character_product {F : Type*} [Field F] [Fintype F] [DecidableEq F
     rw [sum_comm]; simp [term, mul_sum]
   have empty : (∅ : Finset F) ∈ S.powerset := by simp
   have rem := sum_erase_add _ term empty
-  have bound (J : Finset F) (hJ : J ∈ U) : |term J| ≤ S.card*Real.sqrt (Fintype.card F) := by
+  have bound (J : Finset F) (hJ : J ∈ U) :
+      |term J| ≤ (128 * S.card)*Real.sqrt (Fintype.card F) := by
     have hj := mem_erase.mp hJ
     have w := W.shifts odd J (ne_empty_iff_nonempty.mp hj.1)
     dsimp [term,χ]
@@ -225,10 +225,10 @@ theorem shift_character_product {F : Type*} [Field F] [Fintype F] [DecidableEq F
   rw [eqn]
   calc
     _ ≤ ∑ J ∈ U, |term J| := abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _J ∈ U, (S.card:ℝ)*Real.sqrt (Fintype.card F) := sum_le_sum bound
+    _ ≤ ∑ _J ∈ U, (128 * S.card:ℝ)*Real.sqrt (Fintype.card F) := sum_le_sum bound
     _ ≤ _ := by
       simp only [sum_const, nsmul_eq_mul]
-      rw [mul_assoc]
+      simp only [mul_assoc]
       apply mul_le_mul_of_nonneg_right _ (by positivity)
       exact_mod_cast ((card_le_card (erase_subset ∅ S.powerset)).trans_eq (card_powerset S))
 
@@ -503,10 +503,10 @@ theorem affine_repair {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 The correction at each zero argument is counted only on its exceptional
 translate. -/
 theorem nonsquare_shift {F : Type*} [Field F] [Fintype F] [DecidableEq F]
-    (W : WeilBound F) (odd : Odd (Fintype.card F)) (S : Finset F) :
+    (W : SplitCharacterEstimate F) (odd : Odd (Fintype.card F)) (S : Finset F) :
     |((univ.filter (fun c : F ↦ ∀ a ∈ S, quadraticChar F (c+a) = -1)).card : ℝ) -
       (Fintype.card F : ℝ)/2^S.card| ≤
-        S.card + S.card * Real.sqrt (Fintype.card F) := by
+        S.card + (128 * S.card) * Real.sqrt (Fintype.card F) := by
   classical
   let χ (c a : F) : ℝ := quadraticChar F (c+a)
   let smooth (c : F) := ∏ a ∈ S, ((1-χ c a)/2)
@@ -515,7 +515,7 @@ theorem nonsquare_shift {F : Type*} [Field F] [Fintype F] [DecidableEq F]
     simp [smooth,prod_div_distrib]
   have hpos : (0:ℝ) < 2^S.card := by positivity
   have herr : |(∑ c, smooth c) - (Fintype.card F : ℝ)/2^S.card| ≤
-      S.card*Real.sqrt (Fintype.card F) := by
+      (128 * S.card)*Real.sqrt (Fintype.card F) := by
     simp_rw [hs, ← sum_div, ← sub_div, abs_div, abs_of_pos hpos]
     apply (div_le_iff₀ hpos).mpr
     simpa [χ, mul_comm, mul_assoc, mul_left_comm] using shift_character_product W odd S
@@ -611,10 +611,10 @@ theorem bad_quadric_count {F V : Type*} [Field F] [Fintype F] [DecidableEq F]
 error works uniformly over finite fields of odd cardinality. -/
 theorem single_quadric {F V : Type*} [Field F] [Fintype F] [DecidableEq F]
     [AddCommGroup V] [Module F V] [Fintype (QuadraticForm F V)]
-    (W : WeilBound F) (odd : Odd (Fintype.card F))
+    (W : SplitCharacterEstimate F) (odd : Odd (Fintype.card F))
     (I : Finset V) (l : Module.Dual F V) (hl : ∀ v ∈ I, l v = 1) :
     |(𝔼 Q : QuadraticForm F V, if ∀ v ∈ I, quadraticChar F (Q v) = -1 then (1:ℝ) else 0)
-      - 1 / 2 ^ I.card| ≤ (I.card + I.card * Real.sqrt (Fintype.card F) + I.card.choose 2) /
+      - 1 / 2 ^ I.card| ≤ (I.card + (128 * I.card) * Real.sqrt (Fintype.card F) + I.card.choose 2) /
           Fintype.card F := by
   classical
   let A := QuadraticForm F V
@@ -624,7 +624,7 @@ theorem single_quadric {F V : Type*} [Field F] [Fintype F] [DecidableEq F]
   let bad (Q : A) := ∃ v ∈ I, ∃ w ∈ I, v ≠ w ∧ Q v = Q w
   let q : ℝ := Fintype.card F
   have hq : 0 < q := by dsimp [q]; positivity
-  let C := ((I.card:ℝ) + I.card*Real.sqrt q)/q
+  let C := ((I.card:ℝ) + (128 * I.card)*Real.sqrt q)/q
   let u := (1:ℝ)/2^I.card
   have hu : 0 ≤ u ∧ u ≤ 1 := ⟨by dsimp [u]; positivity,
       by dsimp [u]; apply (div_le_one (by positivity)).mpr; exact one_le_pow₀ (by norm_num)⟩
@@ -674,11 +674,11 @@ theorem single_quadric {F V : Type*} [Field F] [Fintype F] [DecidableEq F]
 the numerator by q gives O_m(1/sqrt(q)), also for q no larger than m. -/
 theorem projective_single_quadric {F V : Type*} [Field F] [Fintype F] [DecidableEq F]
     [AddCommGroup V] [Module F V] [Finite V] [Fintype (QuadraticForm F V)]
-    (W : WeilBound F) (odd : Odd (Fintype.card F)) {m : ℕ}
+    (W : SplitCharacterEstimate F) (odd : Odd (Fintype.card F)) {m : ℕ}
     (v : Fin m ↪ Projectivization F V) :
     let q : ℝ := Fintype.card F
     |(𝔼 Q : QuadraticForm F V, if ∀ i, quadraticChar F (Q (v i).rep) = -1 then (1:ℝ) else 0) -
-      ((q-1)/(2*q))^m| ≤ (2*m+m*Real.sqrt q+(m.choose 2 : ℝ))/q := by
+      ((q-1)/(2*q))^m| ≤ (2*m+(128*m)*Real.sqrt q+(m.choose 2 : ℝ))/q := by
   classical
   let q : ℝ := Fintype.card F
   let a := (q-1)/(2*q)
@@ -711,14 +711,14 @@ theorem projective_single_quadric {F V : Type*} [Field F] [Fintype F] [Decidable
         quadraticChar_sq_one' (inv_ne_zero (hl i)),one_mul]
     have est := single_quadric W odd I l normed
     simp only [card] at est
-    have hb : |b-1/2^m| ≤ ((m:ℝ)+m*Real.sqrt q+(m.choose 2:ℝ))/q := by
+    have hb : |b-1/2^m| ≤ ((m:ℝ)+(128*m)*Real.sqrt q+(m.choose 2:ℝ))/q := by
       simpa only [b,I,forall_mem_image,mem_univ,true_implies,invariant,q] using est
     have loss := power_lipschitz (x := (1:ℝ)/2) (y := a) (by norm_num)
       (by rw [abs_of_nonneg ha₀]; exact ha₁) m
     have eq : 1/2-a = 1/(2*q) := by dsimp [a]; field_simp; ring
     rw [one_div_pow, eq,abs_of_nonneg (by positivity : 0 ≤ 1/(2*q))] at loss
-    have hbudget : ((m:ℝ)+m*Real.sqrt q+(m.choose 2:ℝ))/q + m*(1/(2*q)) ≤
-        (2*m+m*Real.sqrt q+(m.choose 2:ℝ))/q := by field_simp; linarith
+    have hbudget : ((m:ℝ)+(128*m)*Real.sqrt q+(m.choose 2:ℝ))/q + m*(1/(2*q)) ≤
+        (2*m+(128*m)*Real.sqrt q+(m.choose 2:ℝ))/q := by field_simp; linarith
     exact (abs_sub_le b (1/2^m) (a^m)).trans ((add_le_add hb loss).trans hbudget)
   · have h₀ : 0 ≤ b := expect_nonneg (fun _ _ ↦ by split <;> norm_num)
     have h₁ : b ≤ 1 := expect_le univ_nonempty (fun _ _ ↦ by split <;> norm_num)
@@ -1015,12 +1015,12 @@ experiment. For fixed m, k = O(log q), the exponential factor stays bounded. -/
 theorem projective_power_bound {F V : Type*} [Field F] [Fintype F] [DecidableEq F]
     [AddCommGroup V] [Module F V] [Finite V] [Fintype (QuadraticForm F V)]
     [Fintype (Projectivization F V)] [Nonempty (Projectivization F V)]
-     (W : WeilBound F) (odd : Odd (Fintype.card F))
+     (W : SplitCharacterEstimate F) (odd : Odd (Fintype.card F))
     (m k : ℕ) (hm : m ≤ Fintype.card (Projectivization F V)) :
     let q : ℝ := Fintype.card F
     let u := ((q-1)/(2*q))^m
     let E := (5:ℝ)/(4*Fintype.card (Projectivization F V))*(m.choose 2)
-    let L := k*((2*m+m*Real.sqrt q+(m.choose 2:ℝ))/q)/u
+    let L := k*((2*m+(128*m)*Real.sqrt q+(m.choose 2:ℝ))/q)/u
     let b (T : Fin m ↪ Projectivization F V) := 𝔼 Q : QuadraticForm F V,
       if ∀ i, quadraticChar F (Q (T i).rep) = -1 then (1:ℝ) else 0
     |(𝔼 T, (b T)^k)/u^k-1| ≤ k*(E/u) + (k:ℝ)^2*Real.exp L*((1+2*u)*E/u^2) := by
@@ -1145,7 +1145,7 @@ in a tuple of length m. -/
 noncomputable def quadricError (q M : ℝ) (m k : ℕ) : ℝ :=
   let u := ((q-1)/(2*q))^m
   let E := 5/(4*M)*(m.choose 2)
-  let L := k*((2*m+m*Real.sqrt q+(m.choose 2:ℝ))/q)/u
+  let L := k*((2*m+(128*m)*Real.sqrt q+(m.choose 2:ℝ))/q)/u
   k*(E/u)+(k:ℝ)^2*Real.exp L*((1+2*u)*E/u^2)
 
 /-- Joint correlation of the k-quadric hit indicators on uniformly sampled
@@ -1153,7 +1153,7 @@ injective labels of any finite type. -/
 theorem actual_joint_correlation {F V I : Type*} [Field F] [Fintype F] [DecidableEq F]
     [AddCommGroup V] [Module F V] [Finite V] [Fintype (QuadraticForm F V)]
     [Fintype (Projectivization F V)] [Nonempty (Projectivization F V)]
-     [Fintype I] (W : WeilBound F) (odd : Odd (Fintype.card F))
+     [Fintype I] (W : SplitCharacterEstimate F) (odd : Odd (Fintype.card F))
     (k : ℕ) (hm : Fintype.card I ≤ Fintype.card (Projectivization F V)) :
     let q : ℝ := Fintype.card F
     let M : ℝ := Fintype.card (Projectivization F V)
@@ -1356,7 +1356,7 @@ finite error in place of the O-constant of Proposition 4. -/
 theorem quadric_centered_moment {F V : Type*} [Field F] [Fintype F] [DecidableEq F]
     [AddCommGroup V] [Module F V] [Finite V] [Fintype (QuadraticForm F V)]
     [Fintype (Projectivization F V)] [Nonempty (Projectivization F V)]
-     (W : WeilBound F) (odd : Odd (Fintype.card F))
+     (W : SplitCharacterEstimate F) (odd : Odd (Fintype.card F))
     (k r : ℕ) :
     let _ := partitionFintype (Fin (2*r))
     let q : ℝ := Fintype.card F
@@ -1399,7 +1399,7 @@ theorem error_uniform (m : ℕ) (D : ℝ) (hD : 0 ≤ D) :
       quadricError q M m k ≤ C*(k:ℝ)^2/M := by
   let v := ((1:ℝ)/3)^m
   let S : ℝ := m.choose 2
-  let B := (3*m+S:ℝ)
+  let B := (130*m+S:ℝ)
   let C₁ := 2*D*B/v
   have hv : 0 < v := by dsimp [v]; positivity
   have hs : 0 ≤ S := by dsimp [S]; positivity
@@ -1421,13 +1421,13 @@ theorem error_uniform (m : ℕ) (D : ℝ) (hD : 0 ≤ D) :
     have h := Real.log_le_sub_one_of_pos sqrtp
     rw [Real.log_sqrt hp.le] at h; linarith
   have kbound : (k:ℝ) ≤ 2*D*Real.sqrt q := by linarith [mul_le_mul_of_nonneg_left logbound hD]
-  have num : 2*m+m*Real.sqrt q+S ≤ B*Real.sqrt q := by
+  have num : 2*m+(128*m)*Real.sqrt q+S ≤ B*Real.sqrt q := by
     dsimp [B]; nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) m) (sub_nonneg.mpr sqrt₁),
       mul_nonneg hs (sub_nonneg.mpr sqrt₁)]
-  have L : (k:ℝ)*((2*m+m*Real.sqrt q+S)/q)/u ≤ C₁ := by
+  have L : (k:ℝ)*((2*m+(128*m)*Real.sqrt q+S)/q)/u ≤ C₁ := by
     apply (div_le_iff₀ up).mpr
     calc
-      _ = ((k:ℝ)*(2*m+m*Real.sqrt q+S))/q := by ring
+      _ = ((k:ℝ)*(2*m+(128*m)*Real.sqrt q+S))/q := by ring
       _ ≤ (2*D*Real.sqrt q*(B*Real.sqrt q))/q := by
         apply div_le_div_of_nonneg_right _ hp.le
         exact mul_le_mul kbound num (by positivity) (by positivity)
@@ -1446,7 +1446,7 @@ theorem error_uniform (m : ℕ) (D : ℝ) (hD : 0 ≤ D) :
   have ep : 0 ≤ E := by dsimp [E]; positivity
   change (k:ℝ)*(E/u)+(k:ℝ)^2*Real.exp _*((1+2*u)*E/u^2) ≤ _
   have l₁ : (k:ℝ)*(E/u) ≤ (k:ℝ)^2*(E/v) := by gcongr
-  have l₂ : (k:ℝ)^2*Real.exp ((k:ℝ)*((2*m+m*Real.sqrt q+S)/q)/u)*((1+2*u)*E/u^2) ≤
+  have l₂ : (k:ℝ)^2*Real.exp ((k:ℝ)*((2*m+(128*m)*Real.sqrt q+S)/q)/u)*((1+2*u)*E/u^2) ≤
       (k:ℝ)^2*Real.exp C₁*(3*E/v^2) := by
     gcongr
     linarith
@@ -1462,7 +1462,7 @@ theorem higher_central_moments (r : ℕ) (D : ℝ) (hD : 0 ≤ D) :
     ∃ C > (0:ℝ), ∀ (F V : Type*) [Field F] [Fintype F] [DecidableEq F]
       [AddCommGroup V] [Module F V] [Finite V] [Fintype (QuadraticForm F V)]
       [Fintype (Projectivization F V)] [Nonempty (Projectivization F V)]
-      [DecidableEq (Projectivization F V)], WeilBound F → Odd (Fintype.card F) →
+      [DecidableEq (Projectivization F V)], SplitCharacterEstimate F → Odd (Fintype.card F) →
       ∀ k : ℕ, 1 ≤ k → k ≤ D*Real.log (Fintype.card F) →
       let q : ℝ := Fintype.card F
       let M : ℝ := Fintype.card (Projectivization F V)

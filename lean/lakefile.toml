@@ -41,3 +41,24 @@ name = "NikodymFinite"
 
 [[lean_lib]]
 name = "NikodymTheorem"
+
+[[lean_lib]]
+name = "NikodymStepanovRank"
+
+[[lean_lib]]
+name = "NikodymStepanovZeros"
+
+[[lean_lib]]
+name = "NikodymStepanovCount"
+
+[[lean_lib]]
+name = "NikodymStepanovCharacter"
+
+[[lean_lib]]
+name = "NikodymSplitEstimate"
+
+[[lean_lib]]
+name = "NikodymStatement"
+
+[[lean_lib]]
+name = "NikodymEndpoint"
